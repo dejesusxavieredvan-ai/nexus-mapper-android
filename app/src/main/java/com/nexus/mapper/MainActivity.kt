@@ -51,7 +51,7 @@ class MainActivity : AppCompatActivity() {
                 if (!Settings.canDrawOverlays(this@MainActivity)) {
                     val intent = Intent(
                         Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                        Uri.parse("package:$packageName")
+                        Uri.parse("package:" + packageName)
                     )
                     startActivity(intent)
                 }
@@ -94,12 +94,12 @@ class MainActivity : AppCompatActivity() {
         val avail = ShizukuController.isShizukuAvailable()
         val perm = ShizukuController.hasPermission()
         val overlay = Settings.canDrawOverlays(this)
-        statusText.text = "Shizuku: ${if (avail) "Conectado" else "Desconectado"} | " +
-            "Permissão: ${if (perm) "OK" else "Pendente"} | Overlay: ${if (overlay) "Ativo" else "Pendente"}"
+        statusText.text = "Shizuku: " + (if (avail) "Conectado" else "Desconectado") +
+            " | Permissão: " + (if (perm) "OK" else "Pendente") +
+            " | Overlay: " + (if (overlay) "Ativo" else "Pendente")
     }
 
     private fun appendLog(msg: String) {
-        logText.text = "${logText.text}
-$msg"
+        logText.text = logText.text.toString() + "\n" + msg
     }
 }
