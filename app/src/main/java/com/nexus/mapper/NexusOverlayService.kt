@@ -124,8 +124,7 @@ class NexusOverlayService : Service() {
         var currentDelay = initialDelayMs
 
         val keyBadge = TextView(this).apply {
-            text = "$currentLabel
-⚙️ ${currentDelay}ms"
+            text = currentLabel + "\n⚙️ " + currentDelay + "ms"
             setTextColor(Color.WHITE)
             textSize = 11f
             gravity = Gravity.CENTER
@@ -138,14 +137,13 @@ class NexusOverlayService : Service() {
                 mainHandler.postDelayed({
                     ShizukuController.injectTapViaShizuku(x, y, currentDelay)
                 }, currentDelay)
-                Toast.makeText(context, "Tecla $currentLabel (${currentDelay}ms)", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "Tecla " + currentLabel + " (" + currentDelay + "ms)", Toast.LENGTH_SHORT).show()
             }
             setOnLongClickListener {
                 openKeyGearDialog(currentLabel, currentDelay) { newLbl, newDly ->
                     currentLabel = newLbl
                     currentDelay = newDly
-                    text = "$currentLabel
-⚙️ ${currentDelay}ms"
+                    text = currentLabel + "\n⚙️ " + currentDelay + "ms"
                 }
                 true
             }
@@ -200,7 +198,7 @@ class NexusOverlayService : Service() {
                 val newLbl = labelInput.text.toString().trim().ifEmpty { currentLabel }.uppercase()
                 val newDly = delayInput.text.toString().toLongOrNull()?.coerceAtLeast(0L) ?: 0L
                 onSave(newLbl, newDly)
-                Toast.makeText(this, "Salvo: $newLbl com delay ${newDly}ms", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Salvo: " + newLbl + " com delay " + newDly + "ms", Toast.LENGTH_SHORT).show()
             }
             .setNeutralButton("0ms (Zero)") { _, _ ->
                 val newLbl = labelInput.text.toString().trim().ifEmpty { currentLabel }.uppercase()
